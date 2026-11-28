@@ -1,0 +1,7 @@
+{
+  "name": "png-squeeze-pro",
+  "version": "1.0.0",
+  "description": "Ultra-compact lossless PNG compressor for screenshots",
+  "type": "module",
+  "main": "main.ts"
+}

@@ -1,0 +1,3 @@
+This entry includes compiled WebAssembly code from the Rust `zopfli` crate (v0.8.1),
+licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0),
+a port of Google's Zopfli compression library (Copyright 2011 Google Inc., Apache-2.0).

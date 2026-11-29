@@ -246,16 +246,6 @@ struct CostModel {
 }
 
 impl CostModel {
-    fn default_initial() -> Self {
-        let mut litlen_cost = [0u32; 286];
-        for i in 0..=143 { litlen_cost[i] = 8 * 256; }
-        for i in 144..=255 { litlen_cost[i] = 9 * 256; }
-        for i in 256..=279 { litlen_cost[i] = 7 * 256; }
-        for i in 280..=285 { litlen_cost[i] = 8 * 256; }
-        let dist_cost = [5 * 256; 30];
-        Self { litlen_cost, dist_cost }
-    }
-
     fn from_tokens(tokens: &[Token]) -> Self {
         let mut lit_freq = [0u32; 286];
         let mut dist_freq = [0u32; 30];
@@ -301,16 +291,6 @@ impl CostModel {
         }
 
         Self { litlen_cost, dist_cost }
-    }
-
-    #[inline]
-    fn match_cost(&self, len: u16, dist: u16) -> u32 {
-        let (lsym, lextra, _) = length_symbol(len);
-        let (dsym, dextra, _) = dist_symbol(dist);
-        self.litlen_cost[lsym]
-            + (lextra as u32) * 256
-            + self.dist_cost[dsym]
-            + (dextra as u32) * 256
     }
 }
 
